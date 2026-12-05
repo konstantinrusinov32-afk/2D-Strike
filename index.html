@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Browser CS 2D Touch</title>
+<title>2D-Strike</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10141c">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
     html, body { margin: 0; padding: 0; height: 100%; background: #222; overflow: hidden; font-family: sans-serif; color: white;
         touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -4009,6 +4014,8 @@ function bootScreen() {
 
 // Start at the intro splash screen (or wait for landscape rotation on phones)
 bootScreen();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
